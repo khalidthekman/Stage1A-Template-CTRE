@@ -18,6 +18,8 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 
+import first.robot.simulation.DrivetrainSim;
+
 /**
  * The methods in this class are called automatically as described in the OpModeRobot documentation.
  * OpMode classes anywhere in the package (or sub-packages) where this class is located are
@@ -36,6 +38,7 @@ public class Robot extends OpModeRobot {
         new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
 
     private final OnboardIMU imu = new OnboardIMU(MountOrientation.FLAT);
+    private final DrivetrainSim drivetrainSim = new DrivetrainSim(leftLeader, rightLeader);
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -56,5 +59,7 @@ public class Robot extends OpModeRobot {
     rightFollower.setControl(new Follower(rightLeader.getDeviceID(), MotorAlignmentValue.Aligned));
   }
   @Override
-  public void simulationPeriodic() {};
+  public void simulationPeriodic() {
+     drivetrainSim.periodic();
+  };
 }
